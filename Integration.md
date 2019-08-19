@@ -5,7 +5,7 @@ To integrate EFStorage into your project, you can use
 ```swift
 
 dependencies: [
-    .package(url: "https://github.com/EFPrefix/EFStorage.git", .upToNextMajor(from: "0.0.1"))
+    .package(url: "https://github.com/EFPrefix/EFStorage.git", .upToNextMajor(from: "0.0.2"))
 ],
 targets: [
     .target(
