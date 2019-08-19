@@ -28,6 +28,8 @@ public protocol <#ExampleStorage#>Storable {
 }
 ```
 
+then conform type to `<#ExampleStorage#>Storable` to be stored.
+
 ## Implement the `EFStorage<#ExampleStorage#>Ref` Class
 
 Due to the original implementation of EFStorage, it has to be a singleton.
