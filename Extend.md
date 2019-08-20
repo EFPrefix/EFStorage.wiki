@@ -7,7 +7,7 @@ import EFStorageCore
 import EFStorage
 ```
 
-> IMPORTANT: remember to replace `ExampleStorage` with your underlying storage name!
+> IMPORTANT: remember to replace placeholder `<#ExampleStorage#>` with your underlying storage name!
 
 ## Conform to `EFUnderlyingStorage`
 
