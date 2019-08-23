@@ -1,4 +1,4 @@
-Welcome to the EFStorage wiki!
+Welcome to the EFStorage wiki! | 欢迎 👏
 
 * [Adding `EFStorage` to your project](https://github.com/EFPrefix/EFStorage/wiki/Integration) | [集成 `EFStorage`](https://github.com/EFPrefix/EFStorage/wiki/集成)
   * Swift Package Manager [English](https://github.com/EFPrefix/EFStorage/wiki/Integration#swift-package-manager) | [中文](https://github.com/EFPrefix/EFStorage/wiki/集成#swift-package-manager)
