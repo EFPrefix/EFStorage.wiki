@@ -50,6 +50,21 @@ UserDefaults.standard.efStorage.anotherKey // either content or the reference to
 EFStorageUserDefaultsRef<Bool>.forKey("anotherKey", in: UserDefaults.standard)
 ```
 
+Or, if you want to replace the default container for all, try this:
+
+```swift
+extension UserDefaults {
+    private static let appGroup = UserDefaults(
+        suiteName: kSecAttrAccessGroup as String
+    )
+    
+    @_dynamicReplacement(for: makeDefault())
+    class func makeDefaultForAppGroup() -> Self {
+        return (UserDefaults.appGroup as? Self) ?? makeDefault()
+    }
+}
+```
+
 ## Supported Containers
 
 As of now, we offer support for `UserDefaults` and `Keychain` (provided by `KeychainAccess`). 
