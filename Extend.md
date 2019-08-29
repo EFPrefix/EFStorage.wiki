@@ -19,11 +19,22 @@ extension <#ExampleStorage#>: EFUnderlyingStorage {
 }
 ```
 
+In case if your class/struct may fail the initialization process, 
+you could conform to `EFFailableUnderlyingStorage` instead.
+
+```swift
+extension <#ExampleStorage#>: EFFailableUnderlyingStorage {
+    public class func makeDefault() -> Self? {
+        // ... return the default storage or nil
+    }
+}
+```
+
 ## Define Protocol
 
 ```swift
 public protocol <#ExampleStorage#>Storable {
-    func as<#ExampleStorage#>Storable() -> <#ExampleStorage#>Storable!
+    func as<#ExampleStorage#>Storable() -> <#ExampleStorage#>Storable//or ! or ?, depends on your usage
     static func from<#ExampleStorage#>(_ <#exampleStorage#>: <#ExampleStorage#>, forKey key: String) -> Self?
 }
 ```
@@ -38,7 +49,7 @@ Due to the original implementation of EFStorage, it has to be a singleton.
 public class EFStorage<#ExampleStorage#>Ref<Content: <#ExampleStorage#>Storable>: EFSingleInstanceStorageReference {
     public required init(
         iKnowIShouldNotCallThisDirectlyAndIsResponsibleForUnexpectedBehaviorMyself: Bool,
-        forKey key: String, in storage: <#ExampleStorage#>
+        forKey key: String, in storage: <#ExampleStorage#>//? // if your storage may fail to initialize
     ) {
         self.key = key
         self.storage = storage
@@ -46,13 +57,13 @@ public class EFStorage<#ExampleStorage#>Ref<Content: <#ExampleStorage#>Storable>
     }
     
     public let key: String
-    public let storage: <#ExampleStorage#>
+    public let storage: <#ExampleStorage#>//?
     public var content: Content? {
         didSet {
             if let newValue = content {
-                storage.set(newValue.as<#ExampleStorage#>Storable(), forKey: key)
+                storage/*?*/.set(newValue.as<#ExampleStorage#>Storable(), forKey: key)
             } else {
-                storage.removeObject(forKey: key)
+                storage/*?*/.removeObject(forKey: key)
             }
         }
     }
