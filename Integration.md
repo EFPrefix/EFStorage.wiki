@@ -21,7 +21,7 @@ import EFStorageUserDefaults
 import EFStorageKeychainAccess
 ```
 
-## Cocoapods
+## CocoaPods
 
 ```ruby
 pod 'EFStorage', :git=>'https://github.com/EFPrefix/EFStorage.git'

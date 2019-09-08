@@ -3,7 +3,7 @@ In this chapter, we are going to study how to wrap your container with EFStorage
 ```swift
 // If you integrated using SPM, you should
 import EFStorageCore
-// if with Cocoapods, then
+// if with CocoaPods, then
 import EFStorage
 ```
 
@@ -127,10 +127,10 @@ public extension EFUnderlyingStorageWrapper {
         dynamicMember key: String
     ) -> T? where Base == <#ExampleStorage#>.Type {
         get {
-            return EFStorage<#ExampleStorage#>Ref.forKey(key, in: <#ExampleStorage#>.makeDefault()).content
+            return EFStorage<#ExampleStorage#>Ref.forKey(key).content
         }
         set {
-            EFStorage<#ExampleStorage#>Ref.forKey(key, in: <#ExampleStorage#>.makeDefault()).content = newValue
+            EFStorage<#ExampleStorage#>Ref.forKey(key).content = newValue
         }
     }
 }

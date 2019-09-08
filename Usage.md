@@ -23,7 +23,7 @@ and you can access the value stored in `UserDefaults.standard` by
 someReference.content
 ```
 
-which can be simplified as 
+which can be simplified as
 
 ```swift
 UserDefaults.efStorage.someKey as String?
@@ -67,7 +67,7 @@ extension UserDefaults {
 
 ## Supported Containers
 
-As of now, we offer support for `UserDefaults` and `Keychain` (provided by `KeychainAccess`). 
+As of now, we offer support for `UserDefaults` and `Keychain` (provided by `KeychainAccess`).
 You can combine them to form a new type of container, or to support previous keys.
 
 ```swift
@@ -79,7 +79,7 @@ var isNewUser: Bool
 @AnyEFStorage(
     EFStorageKeychainAccess(forKey: "paidBefore", defaultsTo: false)
     + EFStorageUserDefaults(forKey: "paidBefore", defaultsTo: false)
-    + EFStorageUserDefaults(forKey: "oldHasPaidBeforeKey", 
+    + EFStorageUserDefaults(forKey: "oldHasPaidBeforeKey",
                             defaultsTo: true,
                             persistDefaultContent: true))
 var hasPaidBefore: Bool
@@ -89,12 +89,12 @@ To migrate from another data type, you can use a migrator
 
 ```swift
 @EFStorageComposition(
-    EFStorageUserDefaults<String>(forKey: "sameKey", 
+    EFStorageUserDefaults<String>(forKey: "sameKey",
                                   defaultsTo: "Nah"),
     EFStorageMigrate(
         from: EFStorageUserDefaults<Int>(
-            forKey: "sameKey", 
-            defaultsTo: 1551, 
+            forKey: "sameKey",
+            defaultsTo: 1551,
             persistDefaultContent: true),
         by: { number in String(number) }
     )
