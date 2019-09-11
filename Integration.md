@@ -24,9 +24,9 @@ import EFStorageKeychainAccess
 ## CocoaPods
 
 ```ruby
-pod 'EFStorage', :git=>'https://github.com/EFPrefix/EFStorage.git'
+pod 'EFStorage'
 # or, specify subspecs that you are interested in:
-pod 'EFStorage/UserDefaults', :git=>'https://github.com/EFPrefix/EFStorage.git'
+pod 'EFStorage/UserDefaults'
 ```
 
 Since all subspecs are combined into one single module, you just need to import that:
