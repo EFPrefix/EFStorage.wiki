@@ -4,7 +4,7 @@ Welcome to the EFStorage wiki! | 欢迎 👏
 when modifying value for the same identifier in the same container, as it cache the value 
 in memory to avoid decoding content from underlying storage every time when accessed.
 
-> **注意**：请避免使用其他方法更改同一个容器里同一标识符对应的值，因为 EFStorage 会直接从内存中返回值，
+> **注意**：请避免使用其他库（包括标准库）更改同一个容器里同一标识符对应的值，因为 EFStorage 会直接从内存中返回值，
 而不是每一次都去读取+转换。（这也是为什么所有的 Ref 类型都是单例
 
 * [Adding `EFStorage` to your project](https://github.com/EFPrefix/EFStorage/wiki/Integration) | [集成 `EFStorage`](https://github.com/EFPrefix/EFStorage/wiki/集成)
