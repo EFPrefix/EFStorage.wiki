@@ -76,7 +76,7 @@ You can combine them to form a new type of container, or to support previous key
     EFStorageKeychainAccess(forKey: "isNewUser", defaultsTo: false))
 var isNewUser: Bool
 
-@AnyEFStorage(
+@SomeEFStorage(
     EFStorageKeychainAccess(forKey: "paidBefore", defaultsTo: false)
     + EFStorageUserDefaults(forKey: "paidBefore", defaultsTo: false)
     + EFStorageUserDefaults(forKey: "oldHasPaidBeforeKey",
