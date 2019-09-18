@@ -113,7 +113,7 @@ and these are the protocols you may want to adopt:
 
 ```swift
 public protocol KeychainAccessStorable {
-    func asKeychainStorable() -> Result<AsIsKeychainAccessStorable, Error>
+    func asKeychainAccessStorable() -> Result<AsIsKeychainAccessStorable, Error>
     static func fromKeychain(_ keychain: Keychain, forKey key: String) -> Self?
 }
 ```
@@ -131,7 +131,7 @@ public enum AsIsKeychainAccessStorable {
 
 ```swift
 public protocol UserDefaultsStorable {
-    func asUserDefaultsStorable() -> AsIsUserDefaultsStorable!
+    func asUserDefaultsStorable() -> Result<AsIsUserDefaultsStorable, Error>
     static func fromUserDefaults(_ userDefaults: UserDefaults, forKey key: String) -> Self?
 }
 ```
