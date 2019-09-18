@@ -101,3 +101,63 @@ To migrate from another data type, you can use a migrator
 )
 var mixedType: String
 ```
+
+## More Storables
+
+While EFStorage provides extension on common types you may want to store, 
+there are times when you need to make some other types storable.
+You can look at the source code of EFStorage to see how we did it,
+and these are the protocols you may want to adopt:
+
+### KeychainAccess
+
+```swift
+public protocol KeychainAccessStorable {
+    func asKeychainStorable() -> Result<AsIsKeychainAccessStorable, Error>
+    static func fromKeychain(_ keychain: Keychain, forKey key: String) -> Self?
+}
+```
+
+Since `KeychainAccess` only supports `String` or `Data`, you have to convert it to one of those
+
+```swift
+public enum AsIsKeychainAccessStorable {
+    case string(String)
+    case data(Data)
+}
+```
+
+### UserDefaults
+
+```swift
+public protocol UserDefaultsStorable {
+    func asUserDefaultsStorable() -> AsIsUserDefaultsStorable!
+    static func fromUserDefaults(_ userDefaults: UserDefaults, forKey key: String) -> Self?
+}
+```
+
+`UserDefaults` is interesting, because it takes `Any`. Every type that you might 
+expect to save in `UserDefaults` directly has adopted the `AsIsUserDefaultsStorable` protocol, 
+so don't conform to it unless you know what you are doing.
+
+```swift
+public protocol AsIsUserDefaultsStorable: UserDefaultsStorable { }
+```
+
+### YYCache
+
+```swift
+public protocol YYCacheStorable {
+    func asYYCacheStorable() -> Result<NSCoding, Error>
+    static func fromYYCache(_ yyCache: YYCache, forKey key: String) -> Self?
+}
+```
+
+`YYCache` only takes types conforming to `NSCoding`, so that's easy.
+
+## Assertion Failures
+
+EFStorage traps through `assertionFailure` when types fail to convert to some storable,
+which means it only crashes for `DEBUG` and not for production (it just don't do anything).
+You can swizzle `onConversionFailure`/`onStorageFailure` methods using `@_dynamicReplacement(for:)`
+to provide your own, custom logic around error handling.

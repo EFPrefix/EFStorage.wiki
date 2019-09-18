@@ -39,7 +39,10 @@ public protocol <#ExampleStorage#>Storable {
 }
 ```
 
-then conform type to `<#ExampleStorage#>Storable` to be stored.
+then conform type to `<#ExampleStorage#>Storable` to be stored. 
+
+> Since you have total control of this protocol, so returning `Result<StorableType, Error>` for type safety,
+> or even writing a protocol that looks nothing like the one above are totally acceptable.
 
 ## Implement the `EFStorage<#ExampleStorage#>Ref` Class
 
