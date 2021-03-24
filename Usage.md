@@ -1,8 +1,8 @@
 ## As `@propertyWrapper`
 
 ```swift
-@EFStorageUserDefaults(forKey: "someKey", defaultsTo: "Default Value")
-var someValueToBeStoredInUserDefaults: String
+@EFStorageUserDefaults(forKey: "someKey")
+var someValueToBeStoredInUserDefaults: String = "Default Value"
 ```
 
 ## Through `@dynamicMemberLookup`
@@ -40,10 +40,10 @@ UserDefaults.efStorage.someKey = "OwO"
 Should you need to use a different instance, you can do that too
 
 ```swift
-@EFStorageUserDefaults(forKey: "anotherKey", defaultsTo: true, 
+@EFStorageUserDefaults(forKey: "anotherKey", 
                        in: UserDefaults.standard, 
                        persistDefaultContent: true)
-var inAnotherStorage: Bool
+var inAnotherStorage: Bool = true
 
 UserDefaults.standard.efStorage.anotherKey // either content or the reference to it
 
@@ -72,15 +72,15 @@ You can combine them to form a new type of container, or to support previous key
 
 ```swift
 @EFStorageComposition(
-    EFStorageUserDefaults(forKey: "isNewUser", defaultsTo: false),
-    EFStorageKeychainAccess(forKey: "isNewUser", defaultsTo: false))
+    EFStorageUserDefaults(wrappedValue: false, forKey: "isNewUser"),
+    EFStorageKeychainAccess(wrappedValue: false, forKey: "isNewUser"))
 var isNewUser: Bool
 
 @SomeEFStorage(
-    EFStorageKeychainAccess(forKey: "paidBefore", defaultsTo: false)
-    + EFStorageUserDefaults(forKey: "paidBefore", defaultsTo: false)
-    + EFStorageUserDefaults(forKey: "oldHasPaidBeforeKey",
-                            defaultsTo: true,
+    EFStorageKeychainAccess(wrappedValue: false, forKey: "paidBefore")
+    + EFStorageUserDefaults(wrappedValue: false, forKey: "paidBefore")
+    + EFStorageUserDefaults(wrappedValue: true,
+                            forKey: "oldHasPaidBeforeKey",
                             persistDefaultContent: true))
 var hasPaidBefore: Bool
 ```
@@ -89,12 +89,12 @@ To migrate from another data type, you can use a migrator
 
 ```swift
 @EFStorageComposition(
-    EFStorageUserDefaults<String>(forKey: "sameKey",
-                                  defaultsTo: "Nah"),
+    EFStorageUserDefaults<String>(wrappedValue: "Nah",
+                                  forKey: "sameKey"),
     EFStorageMigrate(
         from: EFStorageUserDefaults<Int>(
+            wrappedValue: 1551,
             forKey: "sameKey",
-            defaultsTo: 1551,
             persistDefaultContent: true),
         by: { number in String(number) }
     )
