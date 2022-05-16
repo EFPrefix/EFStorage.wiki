@@ -55,7 +55,7 @@ Or, if you want to replace the default container for all, try this:
 ```swift
 extension UserDefaults {
     private static let appGroup = UserDefaults(
-        suiteName: kSecAttrAccessGroup as String
+        suiteName: "you.user.defaults.group"
     )
     
     @_dynamicReplacement(for: makeDefault())
